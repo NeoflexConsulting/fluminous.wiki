@@ -1,6 +1,6 @@
 ## What is Fluminous?
 
-**Fluminous** is a Scala-based framework designed to build stateless workflow routes wrapped into functions. The term 'stateless' here means that no any state connected to the workflow is subjected to be mandatory persisted. 
+**Fluminous** is a Scala-based framework designed to build stateless workflow routes wrapped into functions. The term 'stateless' here means that no state connected to the workflow is subjected to be mandatory persisted. However, it is also possible to persist your intermediate data by implementing the persisting layer in **Services**.
 The resulting functions are compositions of multiple chained function calls where each inner call stands for a specific step of a workflow.
 So in a nutshell each step of the workflow is represented by some function that implements a general interface.
 
@@ -67,6 +67,12 @@ A **Function **is an abstract wrapper above **Service** that receives Request as
 
 ### Json-based DSL
 Is a description of a **Path** created according to Json specification.
+
+## Runtimes
+
+
+## Message Delivery Guarantees
+Mostly depends on a given runtime and data sources and sinks. For instance, in the case of using Apache Kafka as a source and Akka Streams as a target runtime, you can achieve an at-least-once semantics.
 
 ## Simple Use Case
 Assume you have a
