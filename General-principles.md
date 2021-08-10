@@ -82,5 +82,5 @@ Assume you have an Apache Kafka source that is consuming by an Akka Streams grap
 The workflow consists of several stages that end up with a probably time-consuming async call to an external system via Kafka. Assume that we don't need a full workflow entity to be sent as a request, making only a partial external request that contains a small subset of the initial entity:
 
 Assume, we do not want to wait for the long-running call. In that case, we can split the workflow into several ones by persisting the 'big' entity at **Service B**, enriching it with some correlation id.
-The first Fluminous workflow ends up here with an external call made.
-
+The first **Fluminous** workflow ends up here with an external call being initiated. **Service C** should return a kind of 'Success' response immediately acting in the fire-and-forget manner.
+A second Fluminous workflow should be deployed in a separate Akka Streams graph consuming responses from a topic connected to our long-running request from the step above. The Kafka
