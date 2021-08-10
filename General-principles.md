@@ -69,10 +69,18 @@ A **Function **is an abstract wrapper above **Service** that receives Request as
 Is a description of a **Path** created according to Json specification.
 
 ## Runtimes
-
+**Fluminous** produces a set of **Services** and a chained workflow functions itself as an output artifact. Frankly speaking, this artifact is a set of Scala classes. The resulting workflow function can be integrated into almost any environment that allows to invoke functions in an asynchronous manner:
+1. The _Async Function_ call for Apache Flink;
+1. The _mapAsync_ call for Akka Streams;
+1. and so on.
 
 ## Message Delivery Guarantees
-Mostly depends on a given runtime and data sources and sinks. For instance, in the case of using Apache Kafka as a source and Akka Streams as a target runtime, you can achieve an at-least-once semantics.
+Mostly depends on a given runtime and data sources and sinks. For instance, in the case of using Apache Kafka as a source and Akka Streams as a target runtime, you can achieve an at-least-once message delivery semantics.
 
 ## Simple Use Case
-Assume you have a
+Assume you have an Apache Kafka source that is consuming by an Akka Streams graph. After each event is read from Kafka you passing it into a _mapAsync_ stage calling some **Fluminous** workflow function.
+The workflow consists of several stages that end up with a probably time-consuming async call to an external system via Kafka. Assume that we don't need a full workflow entity to be sent as a request, making only a partial external request that contains a small subset of the initial entity:
+
+Assume, we do not want to wait for the long-running call. In that case, we can split the workflow into several ones by persisting the 'big' entity at **Service B**, enriching it with some correlation id.
+The first Fluminous workflow ends up here with an external call made.
+
